@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — LinkedIn hero</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4ede2;
+    --paper: #faf6ee;
+    --ink: #1f2230;
+    --ink-dim: #5a5f72;
+    --grid: rgba(31, 34, 48, 0.06);
+    --rule: rgba(31, 34, 48, 0.18);
+    --terracotta: #c24a1d;
+    --terracotta-dim: rgba(194, 74, 29, 0.12);
+    --sage: #4a6b3a;
+    --sage-dim: rgba(74, 107, 58, 0.14);
+    --slate: #2f4858;
+    --slate-dim: rgba(47, 72, 88, 0.10);
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #2a2a2a;
+    font-family: var(--font-body);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    background: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 36px 36px;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 80px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 36px;
+  }
+
+  /* Corner registration marks (blueprint feel) */
+  .canvas::before,
+  .canvas::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--ink);
+    opacity: 0.7;
+  }
+  .canvas::before { top: 32px; left: 32px; border-right: none; border-bottom: none; }
+  .canvas::after { bottom: 32px; right: 32px; border-left: none; border-top: none; }
+
+  .header { display: flex; flex-direction: column; gap: 14px; }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: var(--terracotta);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-size: 76px;
+    line-height: 0.95;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1 .accent { color: var(--terracotta); }
+  h1 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 6px;
+    text-decoration-color: var(--terracotta);
+    color: var(--ink-dim);
+  }
+
+  .subtitle {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--ink-dim);
+    letter-spacing: 0.02em;
+    max-width: 720px;
+    line-height: 1.5;
+  }
+
+  /* ===== Middle variant A: before/after stack comparison ===== */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 84px 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stack__label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid var(--rule);
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+  }
+  .stack__size {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-family: var(--font-body);
+    color: var(--ink);
+  }
+  .stack--before .stack__size { color: var(--terracotta); }
+  .stack--after .stack__size { color: var(--sage); }
+
+  .layer {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    position: relative;
+  }
+  .layer__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .stack--before .layer__dot { background: var(--terracotta); }
+  .stack--after .layer__dot { background: var(--sage); }
+
+  .layer--waste {
+    background: var(--terracotta-dim);
+    color: var(--terracotta);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    border-style: dashed;
+  }
+
+  .layer__size {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-dim);
+    font-weight: 500;
+  }
+
+  .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--terracotta);
+  }
+  .arrow__line {
+    font-family: var(--font-mono);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .arrow__pct {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    background: var(--sage-dim);
+    padding: 4px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== Middle variant B: numbered list (no comparison) ===== */
+  .list-mid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+  }
+  .list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 20px 26px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .list-item__num {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--terracotta);
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .list-item__body {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  .list-item__body code {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    background: var(--slate-dim);
+    color: var(--slate);
+    padding: 1px 8px;
+    border-radius: 3px;
+  }
+
+  /* ===== Footer: 3-6 takeaways ===== */
+  .footer {
+    border-top: 2px solid var(--ink);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 28px;
+  }
+
+  .tech {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tech__num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--terracotta);
+    width: 24px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .tech__body {
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .tech__body code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--slate-dim);
+    color: var(--slate);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  .footnote {
+    position: absolute;
+    bottom: 32px;
+    left: 80px;
+    right: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+
+    <div class="header">
+      <div class="tag">{{TAG}}</div>
+      <h1>{{HEADLINE}}</h1>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+
+    <!--
+      MIDDLE SECTION — pick exactly ONE variant and delete the other (and its
+      now-unused CSS block above, optionally) when generating outputs/<slug>.html.
+
+      Variant A (.compare) — before/after stack comparison. Use for posts with
+      a clear "old way vs new way" or quantified before/after metric.
+      Each .layer row = one bullet. Use up to ~5 rows per stack. Mark rows that
+      get removed/avoided with class="layer layer--waste".
+
+      Variant B (.list-mid) — numbered list, 2-4 items. Use for posts that walk
+      through steps, lessons, or points without a direct comparison.
+    -->
+
+    <!-- Variant A: before/after comparison
+    <div class="compare">
+      <div class="stack stack--before">
+        <div class="stack__label"><span>{{BEFORE_LABEL}}</span><span class="stack__size">{{BEFORE_VALUE}}</span></div>
+        <div class="layer"><span class="layer__dot"></span>{{BEFORE_ITEM}}<span class="layer__size">{{BEFORE_ITEM_NOTE}}</span></div>
+        <div class="layer layer--waste"><span class="layer__dot"></span>{{REMOVED_ITEM}}<span class="layer__size">{{REMOVED_ITEM_NOTE}}</span></div>
+      </div>
+      <div class="arrow">
+        <div class="arrow__line">&rarr;</div>
+        <div class="arrow__pct">{{DELTA}}</div>
+      </div>
+      <div class="stack stack--after">
+        <div class="stack__label"><span>{{AFTER_LABEL}}</span><span class="stack__size">{{AFTER_VALUE}}</span></div>
+        <div class="layer"><span class="layer__dot"></span>{{AFTER_ITEM}}<span class="layer__size">{{AFTER_ITEM_NOTE}}</span></div>
+      </div>
+    </div>
+    -->
+
+    <!-- Variant B: numbered list -->
+    <div class="list-mid">
+      <div class="list-item"><div class="list-item__num">01</div><div class="list-item__body">{{POINT_1}}</div></div>
+      <div class="list-item"><div class="list-item__num">02</div><div class="list-item__body">{{POINT_2}}</div></div>
+      <div class="list-item"><div class="list-item__num">03</div><div class="list-item__body">{{POINT_3}}</div></div>
+    </div>
+
+    <!--
+      FOOTER — 3 to 6 takeaways. Grid is 3 columns; with 3 items it's one row,
+      with 6 it's two rows. Inline <code> for tool/command names.
+    -->
+    <div class="footer">
+      <div class="tech">
+        <div class="tech__num">01</div>
+        <div class="tech__body">{{TAKEAWAY_1}}</div>
+      </div>
+      <div class="tech">
+        <div class="tech__num">02</div>
+        <div class="tech__body">{{TAKEAWAY_2}}</div>
+      </div>
+      <div class="tech">
+        <div class="tech__num">03</div>
+        <div class="tech__body">{{TAKEAWAY_3}}</div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <span>{{FOOTNOTE_LEFT}}</span>
+      <span>{{FOOTNOTE_RIGHT}}</span>
+    </div>
+
+  </div>
+</body>
+</html>

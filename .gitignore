@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated artifacts
+outputs/*.png
+outputs/*.html
+!outputs/.gitkeep
+
+# Firecrawl cache
+.firecrawl/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+.claude/settings.local.json

@@ -1,0 +1,12 @@
+[project]
+name = "linkedin-posts-skill"
+version = "0.1.0"
+description = "Claude Code skills for curating LinkedIn topics and generating publish-ready posts with hero images."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Leonardo Rivera", email = "leodrivera@gmail.com" }]
+
+dependencies = [
+  "playwright>=1.48",
+]

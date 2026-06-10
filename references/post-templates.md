@@ -78,7 +78,7 @@ Five templates for `Posts.Template`. Each entry: structure outline, when to use,
 5. Recruiter-angle line: team size, timeline, and the business outcome (cost, speed, reliability).
 6. Engagement question about others' similar projects or trade-offs.
 
-**Recruiter-angle hook:** This is the "show, don't tell" template — pairs especially well with the before/after hero image variant (`hero-image-template.html` Variant A) since it has a natural before/after metric.
+**Recruiter-angle hook:** This is the "show, don't tell" template — pairs especially well with a before/after hero image Variant A (see `hero-styles/STYLES.md`) since it has a natural before/after metric.
 
 ---
 

@@ -72,6 +72,7 @@ CREATE TABLE (
   "Final Text" RICH_TEXT,
   "Hashtags" MULTI_SELECT,
   "Image Path" RICH_TEXT,
+  "Hero Style" SELECT('blueprint':blue, 'terminal':green),
   "Sources" RELATION('{inspirations_data_source_id}'),
   "Engagement Question" RICH_TEXT,
   "Char Count" NUMBER,
@@ -127,6 +128,6 @@ or, on a cached run:
 
 ```yaml
 parent_page_id: "<notion-parent-page-id>"
-inspirations_data_source_id: <unset>
-posts_data_source_id: <unset>
+inspirations_data_source_id: "<notion-inspirations-data-source-id>"
+posts_data_source_id: "<notion-posts-data-source-id>"
 ```

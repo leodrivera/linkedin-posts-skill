@@ -70,24 +70,13 @@ Revise and re-check until all pass.
 ## 4. Generate the hero image HTML
 
 1. Derive a slug from `Title`: lowercase, kebab-case, strip punctuation (e.g., `"Stop Using latest in Production"` → `stop-using-latest-in-production`).
-2. Read `../../references/hero-image-template.html`.
-3. Choose **one** middle-section variant:
-   - **Variant A** (`.compare`, before/after stack) — when the post has a clear quantified before/after (pairs naturally with `Project-recap`).
-   - **Variant B** (`.list-mid`, numbered list, 2–4 items) — for everything else (default).
+2. Read `../../references/hero-styles/STYLES.md` and pick a style per its **Selecting a style** section (checks recent `outputs/*.html` for the last-used style, then matches `Posts.Template` + content shape; a runtime style request for this run overrides the table).
+3. Read the chosen style's template, e.g. `../../references/hero-styles/blueprint.html` or `../../references/hero-styles/terminal.html`.
+4. Choose **one** middle-section variant per that template's inline comments (Variant A = quantified before/after, Variant B = list/steps). Remove the unused variant's markup (and its commented alternative) from your output.
+5. Fill placeholders per `STYLES.md`'s **Placeholder quick-reference** for the chosen style.
+6. Write the result to `../../outputs/<slug>.html`, keeping the leading `<!-- hero-style: ... -->` marker comment.
 
-   Remove the unused variant's markup (and its commented alternative) from your output.
-4. Fill placeholders:
-   - `{{TITLE}}` — short doc title (not shown on canvas, just `<title>`).
-   - `{{TAG}}` — short uppercase category line, e.g. `"Docker · Python · Data Engineering"`.
-   - `{{HEADLINE}}` — ≤14 words, one `<span class="accent">` on the key word/number. Optional `<span class="strike">` for a crossed-out old value (Variant A pairs well with this).
-   - `{{SUBTITLE}}` — one sentence, mono font, ≤~140 chars.
-   - Variant A: `{{BEFORE_LABEL}}`, `{{BEFORE_VALUE}}`, up to 5 `.layer` rows (mark removed items `layer--waste`), `{{DELTA}}`, `{{AFTER_LABEL}}`, `{{AFTER_VALUE}}`, `.layer` rows for after.
-   - Variant B: `{{POINT_1..4}}` (2–4 items — delete unused `.list-item` divs).
-   - Footer: 3–6 `.tech` items (`{{TAKEAWAY_n}}`) — grid is 3 columns, so use 3 or 6 for clean rows.
-   - `{{FOOTNOTE_LEFT}}` / `{{FOOTNOTE_RIGHT}}` — small mono labels, e.g. `"Fig. 01 — image stack diff"` / `"thread ↓"`.
-5. Write the result to `../../outputs/<slug>.html`.
-
-Keep all CSS as-is (fonts, palette, `.canvas` 1080×1080, registration corners) — **no re-layout**, only content.
+Keep all CSS as-is (fonts, palette, `.canvas` 1080×1080, registration/chrome elements) — **no re-layout**, only content. To add a brand-new style to the bank instead of using an existing one, follow `STYLES.md`'s **Adding a new style** section.
 
 ## 5. Render to PNG
 
@@ -99,7 +88,7 @@ Expect success output `Wrote outputs/<slug>.png (2160x2160)`. If it fails:
 
 - **Missing input**: re-check step 4 wrote the file to the right path.
 - **Missing `.canvas` element**: a placeholder/edit broke the markup — re-check the variant edit didn't remove or rename `.canvas`.
-- **Dimension mismatch**: something changed `.canvas` width/height or padding — restore from `hero-image-template.html`'s CSS, only edit content inside.
+- **Dimension mismatch**: something changed `.canvas` width/height or padding — restore from the chosen style's CSS, only edit content inside.
 
 On first-ever run in this repo, ensure deps are installed: `uv sync && uv run playwright install chromium` (idempotent — `install.sh` already does this, but re-run if the renderer reports a missing browser).
 
@@ -113,6 +102,7 @@ If a Posts row exists (from step 1a, or created in step 1b), `notion-update-page
 | `Hashtags` | hashtags used |
 | `Engagement Question` | the engagement question line |
 | `Image Path` | `~/repositories/linkedin-posts-skill/outputs/<slug>.png` (Rich text — local path, not a URL) |
+| `Hero Style` | the style name picked in step 4 (`blueprint` or `terminal`) |
 | `Char Count` | final character count |
 | `Status` | `Image-Ready` |
 
@@ -128,7 +118,7 @@ If this update fails (Notion error): the HTML/PNG are already written locally �
 
 - `mcp__claude_ai_Notion__notion-fetch`, `notion-search`, `notion-create-pages`, `notion-update-page`, `notion-update-data-source`
 - `WebFetch` (one-off LinkedIn URLs)
-- `../../references/hero-image-template.html`, `../../references/post-templates.md`, `../../references/recruiter-tone-guide.md`, `../../references/linkedin-best-practices.md`, `../../references/notion-setup.md`
+- `../../references/hero-styles/STYLES.md` (style bank registry + selection), `../../references/hero-styles/*.html` (style templates), `../../references/post-templates.md`, `../../references/recruiter-tone-guide.md`, `../../references/linkedin-best-practices.md`, `../../references/notion-setup.md`
 - `../../scripts/render_hero.py` (Playwright, via `uv run`)
 
 ## Out of scope

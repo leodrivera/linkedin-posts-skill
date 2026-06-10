@@ -5,7 +5,7 @@ Two Claude Code skills for a personal LinkedIn workflow aimed at **recruiters**:
 ## What it does
 
 - **`linkedin-curator`** — pulls from a Notion `Inspirations` database, trending data-engineering content (web search), your resume/experience library, and optionally a single LinkedIn URL or a one-off source spec. Produces a ranked shortlist of 3–5 topics with hooks, templates, and recruiter-angle rationale. Approved topics become new rows in a Notion `Posts` database at `Status=Curated`.
-- **`linkedin-post-generator`** — takes one `Curated` Posts row (or a one-off LinkedIn URL), drafts the EN post text per `references/post-templates.md` and `references/recruiter-tone-guide.md`, renders a matching hero image from `references/hero-image-template.html` via Playwright, and writes everything back to the Posts row at `Status=Image-Ready`.
+- **`linkedin-post-generator`** — takes one `Curated` Posts row (or a one-off LinkedIn URL), drafts the EN post text per `references/post-templates.md` and `references/recruiter-tone-guide.md`, renders a matching hero image from the `references/hero-styles/` style bank via Playwright, and writes everything back to the Posts row at `Status=Image-Ready`.
 
 Target audience: recruiters / hiring managers. Tone: accessible, narrative, anchored in real project experience — see `references/recruiter-tone-guide.md`.
 
@@ -13,7 +13,8 @@ Target audience: recruiters / hiring managers. Tone: accessible, narrative, anch
 
 ```
 linkedin-posts-skill/
-├── references/                  # shared voice/format/template/setup docs + hero HTML template
+├── references/                  # shared voice/format/template/setup docs
+│   └── hero-styles/              # bank of reusable hero-image HTML styles + STYLES.md registry
 ├── scripts/render_hero.py       # Playwright: HTML -> 1080x1080 PNG
 ├── skills/
 │   ├── linkedin-curator/SKILL.md

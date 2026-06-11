@@ -115,9 +115,18 @@ If this update fails (Notion error): the HTML/PNG are already written locally â€
 - Note the Notion row's new `Status=Image-Ready` (or that no row was updated, if step 1b was declined / Notion unavailable).
 - Remind the user: when pasting `Final Text` from Notion into the LinkedIn post box, use **paste without formatting** (Ctrl+Shift+V / Cmd+Shift+V) â€” a regular paste can collapse the paragraph breaks into one block.
 
+## 8. Ask about marking as published
+
+If a Posts row was updated in step 6, ask the user (`AskUserQuestion`): did they already publish this post, and if so should `Status` be set to `Published` with `Published` = today's date?
+
+If yes, `notion-update-page` `update_properties` on the row: `Status=Published`, `date:Published:start=<today, YYYY-MM-DD>`.
+
+If no / not yet published, leave the row at `Status=Image-Ready`.
+
 ## Tools used
 
 - `mcp__claude_ai_Notion__notion-fetch`, `notion-search`, `notion-create-pages`, `notion-update-page`, `notion-update-data-source`
+- `AskUserQuestion`
 - `WebFetch` (one-off LinkedIn URLs)
 - `../../references/hero-styles/STYLES.md` (style bank registry + selection), `../../references/hero-styles/*.html` (style templates), `../../references/post-templates.md`, `../../references/recruiter-tone-guide.md`, `../../references/linkedin-best-practices.md`, `../../references/notion-setup.md`
 - `../../scripts/render_hero.py` (Playwright, via `uv run`)

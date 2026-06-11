@@ -10,6 +10,7 @@ Every template starts with a marker comment `<!-- hero-style: <name> -->` — th
 |---|---|---|---|---|
 | `blueprint` | `blueprint.html` | Editorial / paper, terracotta+sage on warm paper grid, blueprint registration marks | DM Sans + Fira Code | Default. Narrative posts — Lessons-learned, Career-story, Explainer. Warm, personal, recruiter-friendly. |
 | `terminal` | `terminal.html` | Dark dashboard / shell, lime-on-black, big stat + bar chart or `$ command` list | Space Grotesk + JetBrains Mono | Infra/cost/ops-heavy posts, Contrarian hot-takes, Project-recap with a single dominant metric. Punchier, "builder" vibe. |
+| `schematic` | `schematic.html` | Clean light architecture diagram, indigo+cyan on a dotted blueprint grid, connected pipeline nodes / step rails | Inter + IBM Plex Mono | Architecture / system-design posts — re-platforming a data flow, explaining how components fit together. Neutral, modern, "architect" vibe. |
 
 ## Selecting a style
 
@@ -20,10 +21,11 @@ Every template starts with a marker comment `<!-- hero-style: <name> -->` — th
 | `Posts.Template` | Preferred style | Why |
 |---|---|---|
 | Lessons-learned | `blueprint` | Narrative, ✅/❌ bullets read better on paper texture. |
-| Explainer | `blueprint` | Numbered-steps Variant B fits the editorial list-item card. |
+| Explainer | `blueprint` by default; `schematic` when the explainer is about **how a system/pipeline is wired together** (components and data flow, not just an abstract list). | `blueprint`'s list card suits conceptual/process steps; `schematic`'s connected node rails make a "here's the architecture" explainer read as an actual diagram. |
+| Architecture / system-design (any Template) | `schematic` | Its pipeline-node metaphor (flow rails / connected steps) is the only style built to show **how components connect** — `blueprint` is narrative and `terminal` is metric-first, neither draws a data flow. |
 | Career-story | `blueprint` | Warm/personal tone; terminal's hacker aesthetic undercuts a growth narrative. |
 | Contrarian | `terminal` | The `$ command` framing suits a confident, opinionated claim. |
-| Project-recap | `terminal` if the post has **one dominant headline metric** (e.g. "-75%", "10x"); `blueprint` if it's a **multi-step before/after** (several layers changing, not just one number). | `terminal` Variant A's big stat number is wasted if there's no single hero number; `blueprint` Variant A's layer stacks handle multi-item before/after better. |
+| Project-recap | `terminal` if the post has **one dominant headline metric** (e.g. "-75%", "10x"); `schematic` if the recap is a **re-platform / re-architecture** where the win is the new component layout (old pipeline vs new pipeline); `blueprint` for a **multi-step before/after** that's about process/layers rather than wiring. | `terminal` Variant A's big stat is wasted without a single hero number; `schematic` Variant A's before/after pipeline rails show two architectures side by side; `blueprint` Variant A's layer stacks handle multi-item process before/after. |
 
 ## Adding a new style to the bank
 
@@ -45,3 +47,9 @@ Every template starts with a marker comment `<!-- hero-style: <name> -->` — th
 - Variant A (`.chart` + 2 commands): `{{BEFORE_LABEL}}`/`{{BEFORE_VALUE}}`, `{{AFTER_LABEL}}`/`{{AFTER_VALUE}}`/`{{AFTER_WIDTH}}` (bar-fill width, roughly matching `AFTER_VALUE`), `{{CMD_1_CODE}}`/`{{CMD_1_COMMENT}}`, `{{CMD_2_CODE}}`/`{{CMD_2_COMMENT}}`
 - Variant B (`.commands`, 4 lines, no chart): `{{CMD_1..4_CODE}}` / `{{CMD_1..4_COMMENT}}`
 - Footer (always present): `{{TAG_1..5}}` hashtag pills (3–5, reuse `Posts.Hashtags`)
+
+### `schematic.html`
+- Header: `{{TAG}}` (pill caption, e.g. `ARCHITECTURE / RE-PLATFORM`), `{{HEADLINE}}` (with optional `<span class="accent">`/`<span class="strike">`), `{{SUBTITLE}}` (mono caption)
+- Variant A (`.flow`): two pipeline rails. Before rail — `{{BEFORE_LABEL}}`, `{{BEFORE_NODE_1..n}}` (2–4 `.node` boxes joined by `.conn` arrows; mark an eliminated node `node--drop` and label it `{{BEFORE_NODE_x}}`), `{{BEFORE_METRIC}}`. `{{DELTA}}` pill between rails. After rail — `{{AFTER_LABEL}}`, `{{AFTER_NODE_1..n}}`, `{{AFTER_METRIC}}`. Keep both rails the same node count for balance.
+- Variant B (`.steps`): `{{POINT_1..3}}` seeded (3 connected `.step` rows, auto-numbered, vertical connector line); add a 4th if needed. Inline `<code>` for tool/command names.
+- Footer (always present): `{{FOOTER_LABEL}}` (e.g. `STACK IN PLAY` / `COMPONENTS`) + 3–7 `{{CHIP_n}}` stack/component chips (wraps to multiple rows)

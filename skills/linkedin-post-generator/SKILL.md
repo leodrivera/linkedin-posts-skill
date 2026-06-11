@@ -38,7 +38,7 @@ Ask whether to create a new `Posts` row first (`notion-create-pages`, `Status=Cu
 
 ### 1c. Optional overrides
 
-Ask if the user wants to override any defaults for this run: tone preset (default: accessible/narrative for recruiters), length target (default ~1400 chars), hashtag count (default 3–5), or a runtime source spec (pasted text/file/URL). A runtime source spec **augments** the static references below, weighted heavier for this run — it does not overwrite `references/*.md`.
+Ask if the user wants to override any defaults for this run: tone preset (default: accessible/narrative for recruiters), length target (default ~1000 chars), hashtag count (default 3–5), or a runtime source spec (pasted text/file/URL). A runtime source spec **augments** the static references below, weighted heavier for this run — it does not overwrite `references/*.md`.
 
 ## 2. Draft the post text
 
@@ -60,7 +60,7 @@ If a runtime source spec was provided, weight its guidance above the defaults in
 
 Check the draft against:
 
-- **Char count** 1300–1500 (count the full text including hashtags and engagement question). If outside range, trim or expand — don't pad with filler.
+- **Char count** 900–1100 (count the full text including hashtags and engagement question). If outside range, trim or expand — don't pad with filler.
 - **AI-slop blacklist** (`recruiter-tone-guide.md`) — zero matches.
 - **Paragraph length** — none over 3 lines.
 - **Defensibility** — every number/claim must be something the user could explain in an interview. If a number looks fabricated, either ground it in `Anchor Experience` or generalize the claim (e.g., "significant" instead of an invented "47%").
@@ -113,6 +113,7 @@ If this update fails (Notion error): the HTML/PNG are already written locally �
 - Show the final post text inline (so it can be copy-pasted).
 - Give the PNG path (`outputs/<slug>.png`) for manual upload to LinkedIn.
 - Note the Notion row's new `Status=Image-Ready` (or that no row was updated, if step 1b was declined / Notion unavailable).
+- Remind the user: when pasting `Final Text` from Notion into the LinkedIn post box, use **paste without formatting** (Ctrl+Shift+V / Cmd+Shift+V) — a regular paste can collapse the paragraph breaks into one block.
 
 ## Tools used
 

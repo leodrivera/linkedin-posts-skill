@@ -48,7 +48,7 @@ CREATE TABLE (
   "Themes" MULTI_SELECT('docker':orange, 'airflow':blue, 'career':pink, 'dbt':green, 'leadership':purple, 'mlops':red),
   "Why It Works" RICH_TEXT,
   "Captured" DATE,
-  "Status" SELECT('New':blue, 'Reviewed':yellow, 'Archived':gray)
+  "Status" SELECT('New':blue, 'Reviewed':yellow, 'Used':green, 'Archived':gray)
 )
 ```
 

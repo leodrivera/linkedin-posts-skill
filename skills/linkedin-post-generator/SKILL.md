@@ -121,6 +121,8 @@ If a Posts row was updated in step 6, ask the user (`AskUserQuestion`): did they
 
 If yes, `notion-update-page` `update_properties` on the row: `Status=Published`, `date:Published:start=<today, YYYY-MM-DD>`.
 
+Then, if the row's `Sources` relation links to any `Inspirations` pages, `notion-update-page` `update_properties` on each linked Inspirations row: `Status=Used`.
+
 If no / not yet published, leave the row at `Status=Image-Ready`.
 
 ## Tools used

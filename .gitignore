@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 
+# Local env config
+.env
+
 # Generated artifacts
 outputs/*.png
 outputs/*.html

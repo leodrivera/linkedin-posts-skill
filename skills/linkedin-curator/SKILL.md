@@ -48,9 +48,9 @@ New finds worth tracking long-term: write back to `Inspirations` as `Status=New`
 
 ### 2.3 Resume / experience library
 
-Read `${LINKEDIN_SKILL_RESUMES_DIR}/*.md` (default: `~/repositories/resume-tailoring-skill/resumes`). Extract concrete projects, metrics, tools, and outcomes that could anchor a post (`Anchor Experience`).
+Read `LINKEDIN_SKILL_RESUMES_DIR` from `.env` at the repo root (see `.env.example`). If it's unset, or the directory it points to doesn't exist: warn the user once that curated topics won't be grounded in their real experience, skip this input, and continue with the others.
 
-If the directory doesn't exist: warn once, skip this input, continue with the others.
+Otherwise, read `${LINKEDIN_SKILL_RESUMES_DIR}/*.md` and extract concrete projects, metrics, tools, and outcomes that could anchor a post (`Anchor Experience`).
 
 ### 2.4 One-off LinkedIn URL
 

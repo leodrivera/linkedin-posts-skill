@@ -57,9 +57,11 @@ Point it at a `Curated` Posts row (by title) or a LinkedIn URL. It writes the po
 
 ## Configuration
 
-| Env var | Default | Purpose |
-|---|---|---|
-| `LINKEDIN_SKILL_RESUMES_DIR` | `~/repositories/resume-tailoring-skill/resumes` | Markdown resume/experience library used to ground curated topics and anchor experiences |
+Copy `.env.example` to `.env` (gitignored) and fill in your values.
+
+| Env var | Purpose |
+|---|---|
+| `LINKEDIN_SKILL_RESUMES_DIR` | Markdown resume/experience library used to ground curated topics and anchor experiences. If unset, `linkedin-curator` proceeds without resume-grounding and warns you. |
 
 ## Notes
 

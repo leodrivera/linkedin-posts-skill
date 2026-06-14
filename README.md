@@ -1,11 +1,11 @@
 # LinkedIn Posts Skill
 
-Two Claude Code skills for a personal LinkedIn workflow aimed at **recruiters**: a curator that recommends what to write next, and a generator that produces a publish-ready post — text + a 1080×1080 PNG hero image — in one shot. Everything is orchestrated through two Notion databases.
+Two Claude Code skills for a personal LinkedIn workflow aimed at **recruiters**: a curator that recommends what to write next, and a generator that produces a publish-ready post — text + a 1080×1080 hero image (rendered at 2x to a 2160×2160 PNG) — in one shot. Everything is orchestrated through two Notion databases.
 
 ## What it does
 
 - **`linkedin-curator`** — pulls from a Notion `Inspirations` database, trending data-engineering content (web search), your resume/experience library, and optionally a single LinkedIn URL or a one-off source spec. Produces a ranked shortlist of 3–5 topics with hooks, templates, and recruiter-angle rationale. Approved topics become new rows in a Notion `Posts` database at `Status=Curated`.
-- **`linkedin-post-generator`** — takes one `Curated` Posts row (or a one-off LinkedIn URL), drafts the EN post text per `references/post-templates.md` and `references/recruiter-tone-guide.md`, renders a matching hero image from the `references/hero-styles/` style bank via Playwright, and writes everything back to the Posts row at `Status=Image-Ready`.
+- **`linkedin-post-generator`** — takes one `Curated` Posts row (or a one-off LinkedIn URL), drafts the EN post text per `references/post-templates.md` and `references/recruiter-tone-guide.md`, renders a matching hero image from the `references/hero-styles/` style bank via Playwright, and writes everything back to the Posts row (including the `Hero Style` used) at `Status=Image-Ready`. After generation it asks whether the post was already published — if so, it sets `Status=Published` and marks any linked `Inspirations` rows `Status=Used`.
 
 Target audience: recruiters / hiring managers. Tone: accessible, narrative, anchored in real project experience — see `references/recruiter-tone-guide.md`.
 

@@ -1,0 +1,383 @@
+<!-- hero-style: sketchnote -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} — LinkedIn hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Architects+Daughter&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff;
+    --paper-2: #ececec;
+    --ink: #1d2a3a;
+    --ink-dim: #5c6b7e;
+    --navy: #233a66;
+    --coral: #c2255c;
+    --coral-dim: rgba(194, 37, 92, 0.14);
+    --yellow: #2bb3a3;
+    --yellow-dim: rgba(43, 179, 163, 0.30);
+    --sage: #5c8a5c;
+    --sage-dim: rgba(92, 138, 92, 0.14);
+    --font-hand: 'Patrick Hand', cursive;
+    --font-script: 'Caveat', cursive;
+    --font-marker: 'Architects Daughter', cursive;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #20242b;
+    font-family: var(--font-hand);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .canvas {
+    width: 1080px;
+    height: 1080px;
+    background:
+      repeating-linear-gradient(var(--paper-2) 0 1px, transparent 1px 38px),
+      var(--paper);
+    background-position: 0 110px;
+    position: relative;
+    overflow: hidden;
+    padding: 70px 78px;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 30px;
+  }
+
+  /* torn-paper edge feel + washi tape corners */
+  .canvas::before,
+  .canvas::after {
+    content: "";
+    position: absolute;
+    width: 86px;
+    height: 34px;
+    background: var(--yellow-dim);
+    border: 1px solid rgba(29, 42, 58, 0.15);
+    transform: rotate(-4deg);
+  }
+  .canvas::before { top: -8px; left: 64px; }
+  .canvas::after { top: -8px; right: 84px; transform: rotate(5deg); background: var(--coral-dim); }
+
+  .header { display: flex; flex-direction: column; gap: 12px; position: relative; }
+
+  .tag {
+    font-family: var(--font-marker);
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--coral);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    transform: rotate(-1.2deg);
+  }
+  .tag::before { content: "\270E"; font-size: 18px; }
+
+  h1 {
+    font-family: var(--font-marker);
+    font-size: 68px;
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    transform: rotate(-0.4deg);
+  }
+  h1 .accent {
+    color: var(--coral);
+    position: relative;
+  }
+  h1 .accent::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: 4px;
+    height: 14px;
+    background: var(--yellow-dim);
+    z-index: -1;
+    transform: rotate(-1deg);
+  }
+  h1 .strike {
+    text-decoration: line-through;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--coral);
+    color: var(--ink-dim);
+  }
+
+  .subtitle {
+    font-family: var(--font-script);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink-dim);
+    max-width: 760px;
+    line-height: 1.35;
+    transform: rotate(-0.3deg);
+  }
+
+  /* ===== Middle variant A: before/after sticky notes ===== */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .sticky-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sticky-col__label {
+    font-family: var(--font-marker);
+    font-size: 20px;
+    color: var(--ink-dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    transform: rotate(-0.6deg);
+  }
+  .sticky-col__value {
+    font-family: var(--font-script);
+    font-size: 34px;
+    font-weight: 700;
+  }
+  .sticky-col--before .sticky-col__value { color: var(--coral); }
+  .sticky-col--after .sticky-col__value { color: var(--sage); }
+
+  .note {
+    font-family: var(--font-hand);
+    font-size: 21px;
+    padding: 14px 18px;
+    border-radius: 3px 12px 4px 11px;
+    color: var(--ink);
+    background: #f7f7f7;
+    border: 1.5px solid rgba(29, 42, 58, 0.18);
+    box-shadow: 3px 4px 0 rgba(29, 42, 58, 0.06);
+    position: relative;
+    transform: rotate(-0.6deg);
+  }
+  .note:nth-child(even) { transform: rotate(0.7deg); }
+
+  .note--waste {
+    background: var(--coral-dim);
+    color: var(--coral);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    border-style: dashed;
+  }
+
+  .scribble-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--coral);
+  }
+  .scribble-arrow__glyph {
+    font-family: var(--font-marker);
+    font-size: 44px;
+    line-height: 1;
+    transform: rotate(-4deg);
+  }
+  .scribble-arrow__delta {
+    font-family: var(--font-script);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sage);
+    background: var(--sage-dim);
+    padding: 3px 12px;
+    border-radius: 10px;
+    transform: rotate(2deg);
+  }
+
+  /* ===== Middle variant B: numbered margin notes (no comparison) ===== */
+  .list-mid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+  .list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .list-item__num {
+    font-family: var(--font-marker);
+    font-size: 30px;
+    color: var(--coral);
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 2.5px solid var(--coral);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-3deg);
+  }
+  .list-item__body {
+    font-family: var(--font-hand);
+    font-size: 27px;
+    line-height: 1.4;
+    color: var(--ink);
+    padding-top: 4px;
+  }
+  .list-item__body code {
+    font-family: var(--font-hand);
+    font-size: 22px;
+    background: var(--yellow-dim);
+    color: var(--navy);
+    padding: 1px 9px;
+    border-radius: 6px;
+  }
+
+  /* ===== Middle variant C: single callout (no list, no comparison) ===== */
+  .callout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 18px;
+    position: relative;
+  }
+  .callout::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 4px;
+    bottom: 4px;
+    width: 6px;
+    background: var(--coral);
+    border-radius: 3px;
+    transform: rotate(1deg);
+  }
+  .callout__quote {
+    font-family: var(--font-marker);
+    font-size: 46px;
+    line-height: 1.3;
+    color: var(--navy);
+    max-width: 860px;
+    transform: rotate(-0.4deg);
+  }
+  .callout__attribution {
+    font-family: var(--font-script);
+    font-size: 24px;
+    color: var(--ink-dim);
+  }
+
+  /* ===== Footer: takeaway tags on a torn-tape strip ===== */
+  .footer {
+    border-top: 2.5px dashed rgba(29, 42, 58, 0.3);
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .footer__label {
+    font-family: var(--font-marker);
+    font-size: 16px;
+    color: var(--ink-dim);
+    margin-right: 6px;
+  }
+
+  .chip {
+    font-family: var(--font-hand);
+    font-size: 18px;
+    color: var(--navy);
+    background: var(--yellow-dim);
+    border: 1.5px solid rgba(29, 42, 58, 0.2);
+    border-radius: 999px;
+    padding: 7px 16px;
+    transform: rotate(-1deg);
+  }
+  .chip:nth-child(odd) { transform: rotate(1deg); }
+
+</style>
+</head>
+<body>
+  <div class="canvas">
+
+    <div class="header">
+      <div class="tag">{{TAG}}</div>
+      <h1>{{HEADLINE}}</h1>
+      <div class="subtitle">{{SUBTITLE}}</div>
+    </div>
+
+    <!--
+      MIDDLE SECTION — pick exactly ONE variant and delete the others (and
+      their now-unused CSS block above, optionally) when generating
+      outputs/<slug>.html.
+
+      Variant A (.compare) — before/after sticky-note columns joined by a
+      hand-drawn arrow. Use for posts with a clear "old way vs new way" or a
+      quantified before/after metric. Each .note row = one bullet, up to ~4
+      per column. Mark removed/avoided items with class="note note--waste".
+
+      Variant B (.list-mid) — numbered margin notes (circled numbers + hand
+      lettering), 2-4 items. Use for posts that walk through steps, lessons,
+      or points without a direct comparison.
+
+      Variant C (.callout) — single standalone quote/insight with a marker
+      sidebar stripe, no list, no comparison. Use for posts anchored on one
+      quotable claim or lesson.
+    -->
+
+    <!-- Variant A: before/after sticky notes -->
+    <div class="compare">
+      <div class="sticky-col sticky-col--before">
+        <div class="sticky-col__label"><span>{{BEFORE_LABEL}}</span><span class="sticky-col__value">{{BEFORE_VALUE}}</span></div>
+        <div class="note">{{BEFORE_ITEM}}</div>
+        <div class="note note--waste">{{REMOVED_ITEM}}</div>
+      </div>
+      <div class="scribble-arrow">
+        <div class="scribble-arrow__glyph">&rarr;</div>
+        <div class="scribble-arrow__delta">{{DELTA}}</div>
+      </div>
+      <div class="sticky-col sticky-col--after">
+        <div class="sticky-col__label"><span>{{AFTER_LABEL}}</span><span class="sticky-col__value">{{AFTER_VALUE}}</span></div>
+        <div class="note">{{AFTER_ITEM}}</div>
+      </div>
+    </div>
+
+    <!-- Variant B: numbered margin notes
+    <div class="list-mid">
+      <div class="list-item"><div class="list-item__num">1</div><div class="list-item__body">{{POINT_1}}</div></div>
+      <div class="list-item"><div class="list-item__num">2</div><div class="list-item__body">{{POINT_2}}</div></div>
+      <div class="list-item"><div class="list-item__num">3</div><div class="list-item__body">{{POINT_3}}</div></div>
+    </div>
+    -->
+
+    <!-- Variant C: single callout
+    <div class="callout">
+      <div class="callout__quote">{{CALLOUT_QUOTE}}</div>
+      <div class="callout__attribution">{{CALLOUT_ATTRIBUTION}}</div>
+    </div>
+    -->
+
+    <!--
+      FOOTER — 3 to 6 takeaway chips, hand-drawn pill shapes alternating tilt.
+    -->
+    <div class="footer">
+      <span class="footer__label">{{FOOTER_LABEL}}</span>
+      <span class="chip">{{TAKEAWAY_1}}</span>
+      <span class="chip">{{TAKEAWAY_2}}</span>
+      <span class="chip">{{TAKEAWAY_3}}</span>
+    </div>
+
+  </div>
+</body>
+</html>

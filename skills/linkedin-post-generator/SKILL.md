@@ -71,8 +71,8 @@ Revise and re-check until all pass.
 
 1. Derive a slug from `Title`: lowercase, kebab-case, strip punctuation (e.g., `"Stop Using latest in Production"` → `stop-using-latest-in-production`).
 2. Read `../../references/hero-styles/STYLES.md` and pick a style per its **Selecting a style** section (checks recent `outputs/*.html` for the last-used style, then matches `Posts.Template` + content shape; a runtime style request for this run overrides the table).
-3. Read the chosen style's template, e.g. `../../references/hero-styles/blueprint.html` or `../../references/hero-styles/terminal.html`.
-4. Choose **one** middle-section variant per that template's inline comments (Variant A = quantified before/after, Variant B = list/steps). Remove the unused variant's markup (and its commented alternative) from your output.
+3. Read the chosen style's template, e.g. `../../references/hero-styles/draftpaper.html` or `../../references/hero-styles/terminal.html`.
+4. Choose **one** middle-section variant per that template's inline comments (Variant A = quantified before/after, Variant B = list/steps, Variant C = single callout/quote — not every style has a Variant C). Remove the unused variants' markup (and their commented alternatives) from your output.
 5. Fill placeholders per `STYLES.md`'s **Placeholder quick-reference** for the chosen style.
 6. Write the result to `../../outputs/<slug>.html`, keeping the leading `<!-- hero-style: ... -->` marker comment.
 
@@ -102,7 +102,7 @@ If a Posts row exists (from step 1a, or created in step 1b), `notion-update-page
 | `Hashtags` | hashtags used |
 | `Engagement Question` | the engagement question line |
 | `Image Path` | `~/repositories/linkedin-posts-skill/outputs/<slug>.png` (Rich text — local path, not a URL) |
-| `Hero Style` | the style name picked in step 4 (`blueprint` or `terminal`) |
+| `Hero Style` | the style name picked in step 4 (`draftpaper`, `terminal`, `schematic`, or `sketchnote`) |
 | `Char Count` | final character count |
 | `Status` | `Image-Ready` |
 

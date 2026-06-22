@@ -1,4 +1,4 @@
-<!-- hero-style: blueprint -->
+<!-- hero-style: draftpaper -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,7 +53,7 @@
     gap: 36px;
   }
 
-  /* Corner registration marks (blueprint feel) */
+  /* Corner registration marks (drafting-table feel) */
   .canvas::before,
   .canvas::after {
     content: "";
@@ -249,6 +249,31 @@
     border-radius: 3px;
   }
 
+  /* ===== Middle variant C: single callout (no list, no comparison) ===== */
+  .callout {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 16px 8px;
+  }
+  .callout__quote {
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 880px;
+  }
+  .callout__quote::before { content: open-quote; color: var(--terracotta); }
+  .callout__quote::after { content: close-quote; color: var(--terracotta); }
+  .callout__attribution {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--ink-dim);
+  }
+
   /* ===== Footer: 3-6 takeaways ===== */
   .footer {
     border-top: 2px solid var(--ink);
@@ -309,6 +334,9 @@
 
       Variant B (.list-mid) — numbered list, 2-4 items. Use for posts that walk
       through steps, lessons, or points without a direct comparison.
+
+      Variant C (.callout) — single standalone quote/insight, no list, no
+      comparison. Use for posts anchored on one quotable claim or lesson.
     -->
 
     <!-- Variant A: before/after comparison -->
@@ -333,6 +361,13 @@
       <div class="list-item"><div class="list-item__num">01</div><div class="list-item__body">{{POINT_1}}</div></div>
       <div class="list-item"><div class="list-item__num">02</div><div class="list-item__body">{{POINT_2}}</div></div>
       <div class="list-item"><div class="list-item__num">03</div><div class="list-item__body">{{POINT_3}}</div></div>
+    </div>
+    -->
+
+    <!-- Variant C: single callout
+    <div class="callout">
+      <div class="callout__quote">{{CALLOUT_QUOTE}}</div>
+      <div class="callout__attribution">{{CALLOUT_ATTRIBUTION}}</div>
     </div>
     -->
 

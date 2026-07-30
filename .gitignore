@@ -3,8 +3,8 @@
 __pycache__/
 *.pyc
 
-# Local env config
-.env
+# Local user config (paths, Notion IDs — see config.local.md.example)
+config.local.md
 
 # Generated artifacts
 outputs/*.png

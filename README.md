@@ -20,6 +20,8 @@ linkedin-posts-skill/
 │   ├── linkedin-curator/SKILL.md
 │   └── linkedin-post-generator/SKILL.md
 ├── outputs/                      # generated <slug>.html / <slug>.png (gitignored)
+├── config.local.md.example      # template for your local config
+├── config.local.md              # your paths + Notion IDs (gitignored, not committed)
 └── install.sh
 ```
 
@@ -35,7 +37,7 @@ This:
 2. `uv run playwright install chromium` — installs the headless browser used for image rendering.
 3. Symlinks both skills into `~/.claude/skills/`, making them invokable from any Claude Code session as `Skill: linkedin-curator` and `Skill: linkedin-post-generator`.
 
-No separate Notion setup step — the first skill invocation creates the `Inspirations` and `Posts` databases under the `LinkedIn Posts` Notion page via MCP, with your confirmation. See `references/notion-setup.md` for the protocol and the cached database IDs.
+No separate Notion setup step — the first skill invocation creates the `Inspirations` and `Posts` databases under a `LinkedIn Posts` page in your own Notion workspace via MCP, with your confirmation. See `references/notion-setup.md` for the protocol; resolved database IDs are cached in your local `config.local.md`, not in the tracked protocol doc.
 
 ## Usage
 
@@ -57,11 +59,12 @@ Point it at a `Curated` Posts row (by title) or a LinkedIn URL. It writes the po
 
 ## Configuration
 
-Copy `.env.example` to `.env` (gitignored) and fill in your values.
+Copy `config.local.md.example` to `config.local.md` (gitignored) and fill in your values. This file holds everything specific to your machine and your Notion workspace — never committed.
 
-| Env var | Purpose |
+| Key | Purpose |
 |---|---|
-| `LINKEDIN_SKILL_RESUMES_DIR` | Markdown resume/experience library used to ground curated topics and anchor experiences. If unset, `linkedin-curator` proceeds without resume-grounding and warns you. |
+| `resumes_dir` | Markdown resume/experience library used to ground curated topics and anchor experiences. If unset, `linkedin-curator` proceeds without resume-grounding and warns you. |
+| `notion.parent_page_id`, `notion.inspirations_data_source_id`, `notion.posts_data_source_id` | Cached automatically by the `notion-setup` protocol (`references/notion-setup.md`) on first run — leave `<unset>`. |
 
 ## Notes
 

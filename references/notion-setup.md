@@ -1,12 +1,12 @@
 ---
 name: notion-setup
 schema_version: 1
-description: Idempotent Notion MCP bootstrap protocol for the LinkedIn Posts workspace. Run by either sub-skill on first use per session. Resolved DB IDs are cached in this file's "Resolved IDs" block.
+description: Idempotent Notion MCP bootstrap protocol for the LinkedIn Posts workspace. Run by either sub-skill on first use per session. Resolved DB IDs are cached in the gitignored `config.local.md` at the repo root, under its `notion:` block, per-user.
 ---
 
 # Notion Setup Protocol
 
-Both `linkedin-curator` and `linkedin-post-generator` depend on two Notion databases living under the parent page **`LinkedIn Posts`** (`<notion-parent-page-id>`). This file documents the idempotent, skill-driven setup protocol and caches the resolved IDs once created.
+Both `linkedin-curator` and `linkedin-post-generator` depend on two Notion databases living under a parent page titled **`LinkedIn Posts`** in the user's own workspace. This file documents the idempotent, skill-driven setup protocol. It is shared/tracked in git — it never contains real workspace IDs. Each user's resolved IDs (parent page + both data sources) are cached in `../config.local.md`'s `notion:` block, a gitignored file, so cloning this repo doesn't leak one user's private Notion workspace structure into another's. See `../config.local.md.example` for the shape.
 
 This is **not a standalone script** — Notion MCP tools (`mcp__claude_ai_Notion__*`) are only callable inside a Claude turn. The skill executes this protocol directly via MCP.
 
@@ -21,9 +21,18 @@ This is **not a standalone script** — Notion MCP tools (`mcp__claude_ai_Notion
 
 ## Protocol (run once per session, on first Notion-touching call)
 
+### Step 0 — Resolve the parent page
+
+Read `../config.local.md`'s `notion:` block. If `parent_page_id` is present (not `<unset>`), `notion-fetch` it to confirm it still resolves and use it as `{parent_page_id}` below. Otherwise:
+
+1. If `../config.local.md` doesn't exist yet, create it from `../config.local.md.example`.
+2. `notion-search` for a page titled `LinkedIn Posts`. If found, use its ID.
+3. If not found, ask the user to create a page titled `LinkedIn Posts` in their Notion workspace (or tell you where it should live), then resolve its ID.
+4. Write the resolved ID into `../config.local.md`'s `notion.parent_page_id`.
+
 ### Step 1 — Check cache
 
-Read the **Resolved IDs** block at the bottom of this file. If both `inspirations_data_source_id` and `posts_data_source_id` are present (not `<unset>`):
+Read the `notion:` block in `../config.local.md`. If both `inspirations_data_source_id` and `posts_data_source_id` are present (not `<unset>`):
 
 1. `notion-fetch` each `collection://{id}` to confirm it still resolves.
 2. If both resolve → cache in-process for the rest of the session, **done**, skip to using the DBs.
@@ -31,14 +40,14 @@ Read the **Resolved IDs** block at the bottom of this file. If both `inspiration
 
 ### Step 2 — Discover existing DBs under the parent page
 
-1. `notion-fetch` the parent page `<notion-parent-page-id>`.
+1. `notion-fetch` the parent page `{parent_page_id}`.
 2. List child blocks. Collect any `<database url="collection://...">` blocks.
 3. For each, `notion-fetch` and check its title against `Inspirations` and `Posts`.
 4. Record which of the two already exist (with their `data_source_id`s) and which are missing.
 
 ### Step 3 — Create `Inspirations` if missing
 
-`notion-create-database` with `parent` = the `LinkedIn Posts` page (`<notion-parent-page-id>`), `title` = `Inspirations`, schema **without** the `Used For` relation (Posts may not exist yet):
+`notion-create-database` with `parent` = the `LinkedIn Posts` page (`{parent_page_id}`), `title` = `Inspirations`, schema **without** the `Used For` relation (Posts may not exist yet):
 
 ```sql
 CREATE TABLE (
@@ -100,7 +109,7 @@ If both DBs already existed at Step 2 with both DBs and the `Sources ⇄ Used Fo
 
 ### Step 6 — Cache resolved IDs
 
-Edit this file's **Resolved IDs** block (below) replacing `<unset>` with the resolved `inspirations_data_source_id` and `posts_data_source_id`. This makes Step 1 a no-op on future invocations.
+Edit `../config.local.md`'s `notion:` block, replacing `<unset>` with the resolved `inspirations_data_source_id` and `posts_data_source_id`. This makes Step 1 a no-op on future invocations.
 
 ### Step 7 — Confirm to user
 
@@ -119,15 +128,5 @@ or, on a cached run:
 ## Error handling
 
 - **Notion MCP unavailable**: do not block — warn the user, explain that curation/generation can proceed without Notion writes (results shown inline only), and offer to retry.
-- **Parent page not found**: hard stop — the parent page ID is fixed in this design; if it 404s, the user's workspace structure changed and this file needs updating manually.
+- **Parent page not found**: if the cached `parent_page_id` 404s, treat it as absent — fall back to Step 0's `notion-search` re-resolution rather than hard-stopping, since the ID now lives in per-user local config and can legitimately change (new workspace, page recreated).
 - **Partial creation** (e.g., `Inspirations` created but `Posts` creation fails): do **not** cache IDs; report the partial state to the user so a retry doesn't create a duplicate `Inspirations` DB. Re-running Step 2 will discover the already-created `Inspirations` DB by title.
-
----
-
-## Resolved IDs
-
-```yaml
-parent_page_id: "<notion-parent-page-id>"
-inspirations_data_source_id: "<notion-inspirations-data-source-id>"
-posts_data_source_id: "<notion-posts-data-source-id>"
-```

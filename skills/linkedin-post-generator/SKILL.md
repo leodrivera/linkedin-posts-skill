@@ -7,11 +7,11 @@ description: Use when the user wants a ready-to-publish LinkedIn post (EN text +
 
 Takes one topic and produces, in one shot: publish-ready EN post text + a 1080×1080 PNG hero image. Topic discovery is `linkedin-curator`'s job — this skill drafts and renders.
 
-Repo root: `~/repositories/linkedin-posts-skill/` (all relative paths below are relative to this `skills/linkedin-post-generator/` directory unless otherwise noted).
+All relative paths below are relative to this `skills/linkedin-post-generator/` directory unless otherwise noted. The repo root is two levels up (`../../`).
 
 ## 0. Notion setup (every session, first call only)
 
-Read `../../references/notion-setup.md`. If the **Resolved IDs** block has both `inspirations_data_source_id` and `posts_data_source_id` set, `notion-fetch` each to confirm and cache for this session. Otherwise run the setup protocol in that file (with user confirmation), then write resolved IDs back.
+Read `../../references/notion-setup.md`. If `../../config.local.md`'s `notion:` block has both `inspirations_data_source_id` and `posts_data_source_id` set, `notion-fetch` each to confirm and cache for this session. Otherwise run the setup protocol in that file (with user confirmation), then write resolved IDs back to `config.local.md`.
 
 If Notion MCP is unavailable: still produce the text + image (steps 2–5 below), then skip step 6 and tell the user the Notion row was not updated.
 
@@ -81,7 +81,7 @@ Keep all CSS as-is (fonts, palette, `.canvas` 1080×1080, registration/chrome el
 ## 5. Render to PNG
 
 ```bash
-cd ~/repositories/linkedin-posts-skill && uv run python scripts/render_hero.py outputs/<slug>.html outputs/<slug>.png
+cd ../.. && uv run python scripts/render_hero.py outputs/<slug>.html outputs/<slug>.png
 ```
 
 Expect success output `Wrote outputs/<slug>.png (2160x2160)`. If it fails:
@@ -101,7 +101,7 @@ If a Posts row exists (from step 1a, or created in step 1b), `notion-update-page
 | `Final Text` | the full post text from step 3 |
 | `Hashtags` | hashtags used |
 | `Engagement Question` | the engagement question line |
-| `Image Path` | `~/repositories/linkedin-posts-skill/outputs/<slug>.png` (Rich text — local path, not a URL) |
+| `Image Path` | absolute path to `outputs/<slug>.png` in this repo (Rich text — local path, not a URL) |
 | `Hero Style` | the style name picked in step 4 (`draftpaper`, `terminal`, `schematic`, or `sketchnote`) |
 | `Char Count` | final character count |
 | `Status` | `Image-Ready` |

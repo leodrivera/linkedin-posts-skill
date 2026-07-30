@@ -1,0 +1,17 @@
+# Local user config
+
+Copy this file to `config.local.md` (gitignored) and fill in your values. Never commit `config.local.md` — it holds paths and IDs specific to your machine and your Notion workspace, not secrets, but private to your setup.
+
+```yaml
+# Markdown resume/experience library used by linkedin-curator to ground
+# curated topics in real projects (Anchor Experience). If unset, the
+# curator proceeds without resume-grounding and warns you.
+resumes_dir: <unset>
+
+# Cached by the notion-setup protocol (see references/notion-setup.md) on
+# first run. Leave <unset> — the skills will resolve and write these back.
+notion:
+  parent_page_id: <unset>
+  inspirations_data_source_id: <unset>
+  posts_data_source_id: <unset>
+```

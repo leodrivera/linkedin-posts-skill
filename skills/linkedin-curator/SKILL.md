@@ -11,9 +11,9 @@ This skill **does not** draft post text or render images — that's `linkedin-po
 
 ## 0. Notion setup (every session, first call only)
 
-Read `../../references/notion-setup.md`. If the **Resolved IDs** block has both `inspirations_data_source_id` and `posts_data_source_id` set (not `<unset>`), `notion-fetch` each to confirm they resolve and cache for this session.
+Read `../../references/notion-setup.md`. If `../../config.local.md`'s `notion:` block has both `inspirations_data_source_id` and `posts_data_source_id` set (not `<unset>`), `notion-fetch` each to confirm they resolve and cache for this session.
 
-Otherwise, run the full setup protocol in that file (creates both DBs + the `Sources ⇄ Used For` relation via MCP, with user confirmation), then write the resolved IDs back into `notion-setup.md`.
+Otherwise, run the full setup protocol in that file (creates both DBs + the `Sources ⇄ Used For` relation via MCP, with user confirmation), then write the resolved IDs back into `config.local.md`.
 
 If Notion MCP is unavailable entirely: warn the user, proceed with curation using whichever inputs don't require Notion (web search, resume, one-off URL), and skip the final "create Posts rows" step (present the shortlist inline only).
 
@@ -48,9 +48,9 @@ New finds worth tracking long-term: write back to `Inspirations` as `Status=New`
 
 ### 2.3 Resume / experience library
 
-Read `LINKEDIN_SKILL_RESUMES_DIR` from `.env` at the repo root (see `.env.example`). If it's unset, or the directory it points to doesn't exist: warn the user once that curated topics won't be grounded in their real experience, skip this input, and continue with the others.
+Read `resumes_dir` from `../../config.local.md` at the repo root (see `../../config.local.md.example`). If it's unset, or the directory it points to doesn't exist: warn the user once that curated topics won't be grounded in their real experience, skip this input, and continue with the others.
 
-Otherwise, read `${LINKEDIN_SKILL_RESUMES_DIR}/*.md` and extract concrete projects, metrics, tools, and outcomes that could anchor a post (`Anchor Experience`).
+Otherwise, read `${resumes_dir}/*.md` and extract concrete projects, metrics, tools, and outcomes that could anchor a post (`Anchor Experience`).
 
 ### 2.4 One-off LinkedIn URL
 

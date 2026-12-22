@@ -42,7 +42,7 @@ At least one of (1)–(4) is required. (5) is always optional and additive.
 
 ### 2.2 Web search
 
-`firecrawl:firecrawl-search` for terms like `"data engineering linkedin trending"`, `"airflow lessons learned"`, or terms derived from the user's stated focus. Pull up to ~10 results; scrape the top 3 with `firecrawl:firecrawl-scrape` for substance (themes, hook style, what made them engaging).
+Use the `firecrawl:firecrawl` skill to search for terms like `"data engineering linkedin trending"`, `"airflow lessons learned"`, or terms derived from the user's stated focus. Pull up to ~10 results; scrape the top 3 with the same skill for substance (themes, hook style, what made them engaging).
 
 New finds worth tracking long-term: write back to `Inspirations` as `Status=New` rows (`notion-create-pages`, `data_source_id={inspirations_data_source_id}`) with `Title`, `URL`, `Source=Blog` (or `LinkedIn`/`Talk` as appropriate), `Themes`, `Why It Works`, `Captured=today`.
 
@@ -105,7 +105,7 @@ Confirm to the user: `✅ Created {n} Posts rows at Status=Curated: {titles}`.
 ## Tools used
 
 - `mcp__claude_ai_Notion__notion-fetch`, `notion-search`, `notion-create-database`, `notion-create-pages`, `notion-update-page`, `notion-update-data-source`
-- `firecrawl:firecrawl-search`, `firecrawl:firecrawl-scrape`
+- `firecrawl:firecrawl`
 - `WebFetch` (one-off LinkedIn URLs)
 - `../../references/notion-setup.md`, `../../references/recruiter-tone-guide.md`, `../../references/post-templates.md`, `../../references/linkedin-best-practices.md`
 
